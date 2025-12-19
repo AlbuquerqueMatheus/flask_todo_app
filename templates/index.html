@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Lista de Tarefas</h1>
+        <div class="usuario">
+            Logado como: <strong>{{ usuario }}</strong> |
+            <a href="{{ url_for('logout') }}">Sair</a>
+        </div>
+    </header>
+
+    <ul class="messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </ul>
+
+    <form method="post" action="{{ url_for('adicionar_tarefa') }}">
+        <input type="text" name="descricao" placeholder="Digite uma nova tarefa" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    {% if tarefas %}
+        <ul class="tarefas-lista">
+        {% for tarefa in tarefas %}
+            <li>
+                <span class="{{ 'concluida' if tarefa.concluida }}">
+                    {{ tarefa.id }} - {{ tarefa.descricao }}
+                </span>
+                <div class="acoes">
+                    <form method="post" action="{{ url_for('concluir_tarefa', tarefa_id=tarefa.id) }}">
+                        <button type="submit">
+                            {% if tarefa.concluida %}Reabrir{% else %}Concluir{% endif %}
+                        </button>
+                    </form>
+
+                    <form method="get" action="{{ url_for('editar_tarefa', tarefa_id=tarefa.id) }}">
+                        <button type="submit">Editar</button>
+                    </form>
+
+                    <form method="post" action="{{ url_for('remover_tarefa', tarefa_id=tarefa.id) }}">
+                        <button type="submit">Remover</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="vazia">Nenhuma tarefa cadastrada ainda.</p>
+    {% endif %}
+</body>
+</html>

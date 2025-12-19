@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>Editar Tarefa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>Editar Tarefa #{{ tarefa.id }}</h1>
+            <div>
+                Logado como: <strong>{{ usuario }}</strong> |
+                <a href="{{ url_for('index') }}">Voltar</a>
+            </div>
+        </header>
+
+        <ul class="messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </ul>
+
+        <form method="post" action="{{ url_for('editar_tarefa', tarefa_id=tarefa.id) }}">
+            <label for="descricao">Descrição</label>
+            <input
+                type="text"
+                id="descricao"
+                name="descricao"
+                value="{{ tarefa.descricao }}"
+                required
+            >
+            <button type="submit">Salvar alterações</button>
+        </form>
+    </div>
+</body>
+</html>
